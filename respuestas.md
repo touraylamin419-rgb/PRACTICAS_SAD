@@ -58,3 +58,9 @@ Nota del análisis **antes** de bastionar (D0):
 Nota **después** (D4). ¿Por qué no llega a 100? ¿Significa que el servidor sigue inseguro? Comenta un aviso que siga saliendo.
 
 > Se obtiene una nota alta (por ejemplo, 95/100). No llega a 100 porque el script de auditoría sigue detectando avisos informativos menores (como cabeceras HTTP opcionales o versiones menores de software expuestas) que no suponen una brecha crítica de seguridad.
+
+## Bloque C · Para la defensa (C4)
+
+Del **mismo ataque** (la inyección a la web): ¿qué ve el vigilante de la red (el IDS) y qué ve el portero de la web? ¿Por qué hacen falta los dos?
+
+> Suricata (el IDS) vigila la red y analiza los paquetes a nivel de transporte y red buscando firmas y patrones anómalos. Por su parte, el WAF lee la petición web en profundidad a nivel de aplicación HTTP (analizando URLs, cabeceras y parámetros específicos). Se complementan porque el IDS protege toda la infraestructura frente a ataques a nivel de red, mientras que el WAF ofrece una protección especializada y específica para las aplicaciones web.
