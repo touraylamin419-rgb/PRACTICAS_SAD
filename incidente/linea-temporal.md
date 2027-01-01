@@ -1,12 +1,12 @@
-# A6 · Línea temporal del incidente · horas en UTC (las de los registros de la web)
+# A6 · Línea temporal del incidente · horas en UTC
 
 | Hora (UTC) | Qué pasa | De dónde sale |
 |---|---|---|
-| `19:02:30` | Primeros intentos fallidos / fuerza bruta por SSH contra `profesor` desde `198.18.80.66` (`2027-01-01`) | `evidencias-a5/web-auth.log.txt` |
-| `19:02:32` | Primera entrada correcta como `profesor` desde `198.18.80.66` (puerto `40156`), seguida de otra sesión aceptada a `19:02:36` (puerto `57526`) | `evidencias-a5/web-auth.log.txt` |
-| `19:02` | Se crea la webshell `/var/www/faro/subidas/foto-dni.php` | `evidencias-a5/web-subidas.txt` |
-| Sin hora exacta en `auth.log` (tras `19:02`) | Primera orden ejecutada a través de la webshell (`?cmd=`) | `evidencias-a5/web-foto-dni.php.txt` y alertas del SIEM |
-| `19:05:01` | Se abre sesión de `CRON` para `profesor` | `evidencias-a5/web-auth.log.txt` y `web-crontab-profesor.txt` |
-| `19:05` – `19:09` | Recogida de evidencias volátiles, persistencia, webshell y hashes SHA-256 | `evidencias-a5/` (`ls -lh` y `hashes-sha256.txt`) |
+| `2027-01-01 19:02:15` | Primer intento fallido por SSH contra `root` desde `198.18.80.66` (puerto `45318`) | `/var/log/auth.log` (`Failed password for root`, `198.18.80.66`) |
+| `2027-01-01 19:02:25` | Comienza la fuerza bruta por SSH contra `profesor` desde `198.18.80.66` | `/var/log/auth.log` (`Failed password for profesor`, `198.18.80.66`) |
+| `2027-01-01 19:02:32` | Primera entrada correcta como `profesor` desde `198.18.80.66` (puerto `40156`) | `/var/log/auth.log` (`Accepted password for profesor`, `198.18.80.66`) |
+| `2027-01-01 19:02` | Creación de la webshell `foto-dni.php` en `/var/www/faro/subidas/` | `evidencias-a5/web-subidas.txt` y copia en `evidencias-a5/` |
+| Sin hora exacta en `auth.log` | Primer uso de la webshell mediante parámetro `cmd=` | `access.log` / `evidencias-a5/web-foto-dni.php.txt` |
+| `2027-01-01 19:05:01` | Sesión `CRON` abierta para `profesor` asociada a la persistencia de `kworkerd` (`198.18.80.66:4444`) | `/var/log/auth.log` (`CRON`) y `web-crontab-profesor.txt` |
 
-Lo que no lleva hora (y por qué): no consta con marca de tiempo detallada en `web-auth.log.txt` el instante exacto de la primera orden enviada por `?cmd=` a la webshell ni cada comando ejecutado tras abrir sesión, y en `web-subidas.txt` el archivo `foto-dni.php` figura solo a nivel de minuto (`19:02`).
+Lo que no lleva hora (y por qué): `crontab` no registra cuándo se modificó la tarea, `ss` indica conexiones abiertas en el momento de consultar pero no desde cuándo existen, y los comandos ejecutados dentro de la sesión o mediante `cmd=` no quedan todos con marca temporal exacta en `auth.log`.
