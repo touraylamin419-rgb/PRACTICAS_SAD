@@ -1,0 +1,6 @@
+Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                                                                                               
+udp   UNCONN 0      0         127.0.0.11:32947      0.0.0.0:*                                                                                                                         
+tcp   LISTEN 0      128          0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=63,fd=6))                                                                                         
+tcp   LISTEN 0      511          0.0.0.0:80         0.0.0.0:*    users:(("nginx",pid=70,fd=5),("nginx",pid=69,fd=5),("nginx",pid=68,fd=5),("nginx",pid=67,fd=5),("nginx",pid=66,fd=5))
+tcp   LISTEN 0      4096      127.0.0.11:35215      0.0.0.0:*                                                                                                                         
+tcp   LISTEN 0      128             [::]:22            [::]:*    users:(("sshd",pid=63,fd=7))                                                                                         

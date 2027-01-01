@@ -1,0 +1,2 @@
+ 19:05:27 up 57 min,  0 users,  load average: 0.59, 0.85, 1.08
+USER     TTY      FROM             LOGIN@   IDLE   JCPU   PCPU  WHAT
