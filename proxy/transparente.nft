@@ -4,3 +4,10 @@
 # Comprobar después:              docker compose exec proxy nft list ruleset
 #
 # ✍️ A8 · La tabla, su cadena prerouting (de tipo nat) y la regla del desvío, aquí debajo:
+
+table ip transparente {
+    chain prerouting {
+        type nat hook prerouting priority dstnat; policy accept;
+        iifname "oficina" tcp dport 80 redirect to :3129
+    }
+}
